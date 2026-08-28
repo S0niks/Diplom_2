@@ -1,6 +1,8 @@
 import requests
 from data import BASE_URL
+import allure
 
+@allure.step("Регистрация нового пользователя: {email}")
 def register_user(email, password, name):
     """Регистрация нового пользователя"""
     url = f"{BASE_URL}/auth/register"
@@ -11,6 +13,7 @@ def register_user(email, password, name):
     }
     return requests.post(url, json=payload)
 
+@allure.step("Авторизация пользователя: {email}")
 def login_user(email, password):
     """Авторизация пользователя"""
     url = f"{BASE_URL}/auth/login"
@@ -20,6 +23,7 @@ def login_user(email, password):
     }
     return requests.post(url, json=payload)
 
+@allure.step("Создание заказа с ингредиентами: {ingredients}")
 def create_order(ingredients, token=None):
     """Создание заказа. Если token передан, добавляется заголовок Authorization"""
     url = f"{BASE_URL}/orders"
@@ -29,6 +33,7 @@ def create_order(ingredients, token=None):
         headers["Authorization"] = token
     return requests.post(url, json=payload, headers=headers)
 
+@allure.step("Получение списка ингредиентов")
 def get_ingredients():
     """Получить список всех ингредиентов"""
     url = f"{BASE_URL}/ingredients"
