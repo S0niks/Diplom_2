@@ -9,7 +9,7 @@ class TestOrderCreation:
     @allure.title("Создание заказа с авторизацией и ингредиентами")
     def test_create_order_with_auth_and_ingredients(self, auth_token, valid_ingredients):
         response = create_order(valid_ingredients, token=auth_token)
-        print(response.text)
+        allure.attach(response.text, name="Response body", attachment_type=allure.attachment_type.TEXT)
         assert response.status_code == 200, f"Ожидался 200, получен {response.status_code}. Ответ: {response.text}"
         data = response.json()
         assert data["success"] is True
@@ -19,7 +19,7 @@ class TestOrderCreation:
     @allure.title("Создание заказа без авторизации, но с ингредиентами")
     def test_create_order_without_auth_with_ingredients(self, valid_ingredients):
         response = create_order(valid_ingredients, token=None)
-        print(response.text)
+        allure.attach(response.text, name="Response body", attachment_type=allure.attachment_type.TEXT)
         assert response.status_code == 200, f"Ожидался 200, получен {response.status_code}. Ответ: {response.text}"
         data = response.json()
         assert data["success"] is True
