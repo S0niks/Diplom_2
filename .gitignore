@@ -1,0 +1,26 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Виртуальное окружение
+venv/
+env/
+.venv/
+
+# Тесты и покрытие
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Allure (сырые данные)
+allure-results/
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Файлы окружения
+.env
